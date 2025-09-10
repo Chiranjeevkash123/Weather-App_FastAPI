@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background-color: #f0f2f5; }
+        .container { background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); text-align: center; }
+        input[type="text"] { padding: 0.5rem; width: 200px; border-radius: 5px; border: 1px solid #ccc; }
+        button { padding: 0.5rem 1rem; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        .weather-info { margin-top: 1.5rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Weather Forecast 🌤️</h1>
+        <form action="/" method="post">
+            <input type="text" name="city" placeholder="Enter city name" required>
+            <button type="submit">Get Weather</button>
+        </form>
+
+        {% if weather %}
+        <div class="weather-info">
+            <h2>{{ weather.city }}, {{ weather.country }}</h2>
+            <p>Temperature: {{ weather.temperature }}°C</p>
+            <p>Humidity: {{ weather.humidity }}</p>
+            <p>Description: {{ weather.description }}</p>
+            <p>Feels Like: {{ weather.feels_like }}°C</p>
+            <p>Min Temperature: {{ weather.temp_min }}°C</p>
+            <p>Max Temperature: {{ weather.temp_max }}°C</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
