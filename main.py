@@ -1,13 +1,12 @@
-import os
-
-# Get the API key from an environment variable
-API_KEY = os.getenv("API_KEY")
-
 # Import necessary libraries
+import os
 import requests
 from fastapi import FastAPI, Request, Form
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
+
+# Get the API key from an environment variable
+API_KEY = os.getenv("API_KEY")
 
 # Create an instance of the FastAPI application
 app = FastAPI()
